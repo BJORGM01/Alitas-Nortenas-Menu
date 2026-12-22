@@ -62,6 +62,11 @@ export function buildOrderMessage(
   ].join("\n");
 }
 
+/** Pregunta que se manda desde el botón de la salsa del mes. */
+export function buildSauceQuestion(mode: AppMode): string {
+  return `${mode === "demo" ? "[DEMO] " : ""}Hola, ¿cuál es la salsa del mes?`;
+}
+
 export function buildWhatsAppUrl(message: string, phone: string): string {
   if (!/^52\d{10}$/.test(phone)) throw new Error("El WhatsApp debe ser 52 más 10 dígitos");
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;

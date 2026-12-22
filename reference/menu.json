@@ -17,10 +17,9 @@
     { "id": "mango-habanero", "name": "Mango Habanero", "description": "La dulzura del mango natural con el picante del habanero", "starred": true }
   ],
   "sauceOfTheMonth": {
-    "id": "tamarindo-morita",
-    "name": "Tamarindo y Chile Morita",
-    "description": "Picor medio, sabor ahumado, toque acidito y textura suave",
-    "month": "2026-12",
+    "id": "salsa-del-mes",
+    "name": "Salsa del mes",
+    "description": "Cambia cada mes. Pregunta cuál toca antes de pedirla",
     "image": "salsa-del-mes"
   },
   "products": [

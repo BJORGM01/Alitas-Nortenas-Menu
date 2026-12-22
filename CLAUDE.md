@@ -32,4 +32,4 @@ Define these in Phase 0 and keep them current:
 
 ## Common Edits
 - Price: change `price` in `src/data/menu.json`; savings update automatically.
-- Sauce of the month: change `sauceOfTheMonth`, including `month`, and replace its image.
+- Sauce of the month: nothing to update. The app never names it; customers ask by WhatsApp or in person.

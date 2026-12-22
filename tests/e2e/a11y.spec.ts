@@ -21,6 +21,9 @@ test("accesibilidad de cada pantalla", async ({ page }) => {
   await page.getByRole("button", { name: /Agregar \$/ }).click();
   await page.getByRole("radio", { name: "3", exact: true }).first().check();
   await check(page);
+  await page.getByRole("radio", { name: /Salsa del mes/ }).first().click();
+  await expect(page.getByRole("dialog", { name: "Confirmar salsa del mes" })).toBeVisible();
+  await check(page);
   await page.goBack();
   await pick(page, /Refresco/).click();
   await page.getByRole("button", { name: /Agregar \$/ }).click();

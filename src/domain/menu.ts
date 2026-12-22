@@ -40,7 +40,6 @@ export const menuSchema = z
       id,
       name: z.string().min(1),
       description: z.string().min(1),
-      month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
       image: id,
     }),
     products: z.array(product).min(1),

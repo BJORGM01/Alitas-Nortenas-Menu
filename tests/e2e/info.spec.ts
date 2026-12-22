@@ -28,18 +28,49 @@ test("cerrado: dice cuándo abre y avisa sin bloquear el pedido", async ({ page 
   await expect(page.getByRole("button", { name: "Continuar en WhatsApp" })).toBeEnabled();
 });
 
-test("la salsa del mes abre alitas con esa salsa elegida", async ({ page }) => {
-  await openAt(page, "2026-12-26T20:00:00-06:00");
-  await page.getByRole("button", { name: "Pedir alitas con esta salsa" }).click();
-  await expect(page.getByRole("radio", { name: /Tamarindo y Chile Morita/ })).toBeChecked();
+const QUESTION = `https://wa.me/525500000000?text=${encodeURIComponent("[DEMO] Hola, ¿cuál es la salsa del mes?")}`;
+
+test("la portada pregunta por la salsa del mes, en cualquier fecha", async ({ page }) => {
+  await openAt(page, "2027-05-02T20:00:00-06:00");
+  const section = page.getByRole("region", { name: "Pregunta por la salsa del mes" });
+  await expect(section.getByRole("link", { name: "Preguntar por WhatsApp" })).toHaveAttribute("href", QUESTION);
+  await expect(section).toContainText("no al restaurante");
 });
 
-test("la salsa de un mes pasado desaparece", async ({ page }) => {
-  await openAt(page, "2027-01-02T20:00:00-06:00");
-  await expect(page.getByRole("button", { name: "Pedir alitas con esta salsa" })).toHaveCount(0);
-  await page.locator("main li button").filter({ hasText: /Boneless/ }).last().click();
-  await expect(page.getByRole("radio", { name: /BBQ/ }).first()).toBeAttached();
-  await expect(page.getByRole("radio", { name: /Tamarindo/ })).toHaveCount(0);
+test("elegir la salsa del mes pide confirmar o preguntar", async ({ page, context }) => {
+  const sent: string[] = [];
+  await context.route("https://wa.me/**", (route) => {
+    sent.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: "text/html", body: "bloqueado" });
+  });
+  await openAt(page, "2026-12-26T20:00:00-06:00");
+  await page.locator("main li button").filter({ hasText: /De a Dos/ }).first().click();
+  const radio = (n: number, name: RegExp) =>
+    page.getByRole("region", { name: `Orden ${n}` }).getByRole("radio", { name }).first();
+  const alert = page.getByRole("dialog", { name: "Confirmar salsa del mes" });
+
+  // Cancelar conserva la salsa anterior.
+  await radio(1, /Cajún/).check();
+  await radio(1, /Salsa del mes/).click();
+  await expect(alert).toBeVisible();
+  await expect(radio(1, /Salsa del mes/)).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(alert).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "De a Dos" })).toBeVisible();
+  await expect(radio(1, /Cajún/)).toBeChecked();
+
+  // Preguntar abre WhatsApp y deja la alerta lista para confirmar al volver.
+  await radio(1, /Salsa del mes/).click();
+  await alert.getByRole("link", { name: "Preguntar por WhatsApp" }).click();
+  await expect.poll(() => sent).toEqual([QUESTION]);
+  await page.bringToFront();
+  await alert.getByRole("button", { name: "Ya pregunté, confirmar salsa" }).click();
+  await expect(alert).toHaveCount(0);
+  await expect(radio(1, /Salsa del mes/)).toBeChecked();
+
+  // Ya confirmada, no vuelve a preguntar en la segunda orden.
+  await radio(2, /Salsa del mes/).check();
+  await expect(alert).toHaveCount(0);
 });
 
 test("contacto y aviso de privacidad", async ({ page }) => {

@@ -79,15 +79,3 @@ export function describeHours(hours: Hours): { days: string; time: string } {
     time: `De ${formatTime(hours.open)} a ${formatTime(hours.close)}`,
   };
 }
-
-/** "2026-12" pasa a "diciembre". */
-export function monthName(month: string): string {
-  return new Intl.DateTimeFormat("es-MX", { month: "long", timeZone: "UTC" }).format(
-    new Date(`${month}-01T00:00:00Z`),
-  );
-}
-
-/** Mes local en formato AAAA-MM. */
-export function currentMonth(now: Date): string {
-  return localClock(now).toISOString().slice(0, 7);
-}

@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { currentMonth } from "./hours";
 import { findItem, type Menu, type MenuItem } from "./menu";
 
 export const MAX_QTY = 20;
@@ -29,14 +28,10 @@ export type OrderLine = z.infer<typeof lineSchema>;
 export type LineDraft = Omit<OrderLine, "portions"> & { portions: PortionDraft[] };
 export type SavedOrder = z.infer<typeof savedOrderSchema>;
 
-export type SauceOption = { id: string; name: string; description: string; ofTheMonth: boolean };
+export type SauceOption = { id: string; name: string; description: string };
 
-export function availableSauces(menu: Menu, now: Date): SauceOption[] {
-  const regular = menu.sauces.map((s) => ({ ...s, ofTheMonth: false }));
-  const special = menu.sauceOfTheMonth;
-  return special.month === currentMonth(now)
-    ? [{ ...special, ofTheMonth: true }, ...regular]
-    : regular;
+export function availableSauces(menu: Menu): SauceOption[] {
+  return [menu.sauceOfTheMonth, ...menu.sauces];
 }
 
 /** La proteína viene fija en Alitas y Boneless; en lo demás la elige el cliente. */
@@ -51,10 +46,10 @@ export function emptyPortions(item: MenuItem): PortionDraft[] {
 export type LineCheck = { ok: true } | { ok: false; missing: string[] };
 
 /** "missing" usa claves como "0.sauceId": número de orden y opción que falta. */
-export function validateLine(line: LineDraft, menu: Menu, now: Date): LineCheck {
+export function validateLine(line: LineDraft, menu: Menu): LineCheck {
   const item = findItem(menu, line.itemType, line.itemId);
   if (!item || line.portions.length !== item.portions) return { ok: false, missing: ["item"] };
-  const sauces = new Set(availableSauces(menu, now).map((s) => s.id));
+  const sauces = new Set(availableSauces(menu).map((s) => s.id));
   const fixed = emptyPortions(item);
   const missing: string[] = [];
   line.portions.forEach((p, i) => {
@@ -95,7 +90,7 @@ export function toLine(draft: LineDraft): OrderLine {
 export type RestoredOrder = { lines: OrderLine[]; removed: number };
 
 /** Lee un pedido guardado. Lo dañado se descarta y lo que ya no se vende se quita. */
-export function restoreOrder(raw: string | null, menu: Menu, now: Date): RestoredOrder {
+export function restoreOrder(raw: string | null, menu: Menu): RestoredOrder {
   if (!raw) return { lines: [], removed: 0 };
   let data: unknown;
   try {
@@ -105,7 +100,7 @@ export function restoreOrder(raw: string | null, menu: Menu, now: Date): Restore
   }
   const parsed = savedOrderSchema.safeParse(data);
   if (!parsed.success) return { lines: [], removed: 0 };
-  const lines = parsed.data.lines.filter((l) => validateLine(l, menu, now).ok);
+  const lines = parsed.data.lines.filter((l) => validateLine(l, menu).ok);
   return { lines, removed: parsed.data.lines.length - lines.length };
 }
 

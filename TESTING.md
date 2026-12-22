@@ -20,7 +20,7 @@ Login and payment: not applicable for v1.
 ## Required Unit Cases
 - Savings: 15, 45, 30 and 205.
 - Hours in America/Mexico_City: Tuesday 18:59 closed, 19:00 open, 22:29 open, 22:30 closed; Wednesday 20:00 closed with Thursday as next opening; same results with the device in another timezone.
-- Sauce of the month: available on 2026-12-31, hidden on 2027-01-01 local time.
+- Sauce of the month: always selectable, named "Salsa del mes" in the message; question text in demo and active. E2E: cancel, ask, confirm.
 - Notes: `Sin apio & extra #1`, emoji and line break survive encoding.
 - Saved order: corrupt JSON, wrong version, unknown item, quantity 0 and 21, wrong number of portions.
 - Active build: fails separately for each missing confirmation.

@@ -12,15 +12,14 @@ import {
   type Spice,
 } from "../../domain/order";
 import { Chile } from "./motifs";
+import { ConfirmSauce, type AskProps } from "./SauceOfTheMonth";
 import { CloseButton, Dialog, FoodPhoto, primaryButton, Stepper, type Photo } from "./ui";
 
-type Props = {
+type Props = AskProps & {
   menu: Menu;
   item: MenuItem;
   itemType: ItemType;
   editing?: OrderLine;
-  /** Salsa ya elegida al entrar desde la salsa del mes. */
-  sauceId?: string;
   photo?: Photo;
   onSave: (line: OrderLine) => void;
   onClose: () => void;
@@ -39,19 +38,26 @@ const radio = "absolute inset-0 size-full cursor-pointer opacity-0";
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-export function ItemSheet({ menu, item, itemType, editing, sauceId, photo, onSave, onClose }: Props) {
-  const [portions, setPortions] = useState<PortionDraft[]>(
-    editing?.portions ?? emptyPortions(item).map((p) => (sauceId ? { ...p, sauceId } : p)),
-  );
+export function ItemSheet({ menu, item, itemType, editing, mode, phone, photo, onSave, onClose }: Props) {
+  const special = menu.sauceOfTheMonth.id;
+  const [portions, setPortions] = useState<PortionDraft[]>(editing?.portions ?? emptyPortions(item));
+  /** Orden que espera confirmar la salsa del mes. */
+  const [asking, setAsking] = useState<number | null>(null);
+  const [confirmed, setConfirmed] = useState(portions.some((p) => p.sauceId === special));
   const [qty, setQty] = useState(editing?.qty ?? 1);
   const [notes, setNotes] = useState(editing?.notes ?? "");
   const [missing, setMissing] = useState<string[]>([]);
   const form = useRef<HTMLFormElement>(null);
-  const sauces = availableSauces(menu, new Date());
+  const sauces = availableSauces(menu);
 
   const choose = (index: number, change: PortionDraft) => {
     setPortions((all) => all.map((p, i) => (i === index ? { ...p, ...change } : p)));
     setMissing((all) => all.filter((key) => key !== `${index}.${Object.keys(change)[0]}`));
+  };
+
+  const chooseSauce = (index: number, sauceId: string) => {
+    if (sauceId === special && !confirmed) setAsking(index);
+    else choose(index, { sauceId });
   };
 
   const submit = () => {
@@ -63,7 +69,7 @@ export function ItemSheet({ menu, item, itemType, editing, sauceId, photo, onSav
       portions,
       notes,
     };
-    const check = validateLine(draft, menu, new Date());
+    const check = validateLine(draft, menu);
     if (check.ok) return onSave(toLine(draft));
     setMissing(check.missing);
     form.current?.querySelector<HTMLInputElement>(`input[name="${check.missing[0]}"]`)?.focus();
@@ -147,16 +153,9 @@ export function ItemSheet({ menu, item, itemType, editing, sauceId, photo, onSav
                       className={radio}
                       name={`${i}.sauceId`}
                       checked={portion.sauceId === sauce.id}
-                      onChange={() => choose(i, { sauceId: sauce.id })}
+                      onChange={() => chooseSauce(i, sauce.id)}
                     />
-                    <span className="font-bold">
-                      {sauce.name}
-                      {sauce.ofTheMonth && (
-                        <span className="ml-2 text-sm font-medium text-celery group-has-checked:text-ink">
-                          Salsa del mes
-                        </span>
-                      )}
-                    </span>
+                    <span className="font-bold">{sauce.name}</span>
                     <span className="text-text-muted group-has-checked:text-ink">{sauce.description}</span>
                   </label>
                 )),
@@ -209,6 +208,18 @@ export function ItemSheet({ menu, item, itemType, editing, sauceId, photo, onSav
           </button>
         </div>
       </form>
+      {asking !== null && (
+        <ConfirmSauce
+          mode={mode}
+          phone={phone}
+          onConfirm={() => {
+            setConfirmed(true);
+            choose(asking, { sauceId: special });
+            setAsking(null);
+          }}
+          onClose={() => setAsking(null)}
+        />
+      )}
     </Dialog>
   );
 }

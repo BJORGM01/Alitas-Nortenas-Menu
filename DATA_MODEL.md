@@ -9,7 +9,7 @@ There is no database in v1. These are file and browser structures, validated wit
 |---|---|---|
 | Category | id, name | unique id |
 | Sauce | id, name, description, starred | unique id |
-| SauceOfTheMonth | id, name, description, month `YYYY-MM`, image | selectable only during its month, Mexico City time |
+| SauceOfTheMonth | id, name, description, image | generic option, always selectable after the customer confirms they asked |
 | Product | id, category, name, description, price, starred, portions, proteinChoice, image | price is a positive integer; portions >= 0; category exists |
 | Combo | id, name, price, portions, proteinChoice, image, items[{productId, qty}] | every productId exists; savings >= 0 |
 
@@ -67,4 +67,4 @@ Not applicable for v1: there is no database.
 Not applicable to a database. If `SavedOrder` changes, increase `version` and discard older versions.
 
 ## 5. Seed Data
-`reference/menu.json` holds the full transcribed menu: 5 categories, 7 regular sauces, 18 products and 4 combos. Tests use this data plus deliberately broken copies (missing productId, negative price, past sauce month).
+`reference/menu.json` holds the full transcribed menu: 5 categories, 7 regular sauces, 18 products and 4 combos. Tests use this data plus deliberately broken copies (missing productId, negative price).

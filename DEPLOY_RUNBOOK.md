@@ -67,4 +67,4 @@ Tell the owner that activation may take from minutes to longer if a new domain i
 
 ## Post-Launch Routine
 - Weekly: open the QR, complete a test order, compare costs with the monthly fee.
-- Monthly: update the sauce of the month before the 1st. An expired one is hidden automatically.
+- Sauce of the month: no monthly update needed. Customers ask for it by WhatsApp.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { AppMode } from "../../config/mode";
-import { currentMonth, type Hours } from "../../domain/hours";
+import type { Hours } from "../../domain/hours";
 import { findItem, money, type ItemType, type Menu } from "../../domain/menu";
 import type { Customer } from "../../domain/message";
 import {
@@ -23,7 +23,7 @@ const TOTAL_KEY = "an-total";
 
 type View =
   | { name: "menu" }
-  | { name: "item"; itemType: ItemType; itemId: string; lineId?: string; sauceId?: string }
+  | { name: "item"; itemType: ItemType; itemId: string; lineId?: string }
   | { name: "order" }
   | { name: "ticket"; time: string };
 
@@ -33,8 +33,6 @@ type Props = {
   mode: AppMode;
   phone: string | null;
   hours: Hours;
-  /** Valor inicial del HTML; el mes real se revisa al abrir la app. */
-  sauceAtBuild: boolean;
 };
 
 /** El almacenamiento puede estar bloqueado; en ese caso el pedido vive solo en memoria. */
@@ -62,8 +60,7 @@ const watchWidth = (notify: () => void) => {
   return () => query.removeEventListener("change", notify);
 };
 
-export default function OrderApp({ menu, photos, mode, phone, hours, sauceAtBuild }: Props) {
-  const [showSauce, setShowSauce] = useState(sauceAtBuild);
+export default function OrderApp({ menu, photos, mode, phone, hours }: Props) {
   const [lines, setLines] = useState<OrderLine[]>([]);
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState("");
@@ -74,14 +71,13 @@ export default function OrderApp({ menu, photos, mode, phone, hours, sauceAtBuil
   const leaving = useRef(false);
 
   useEffect(() => {
-    const restored = restoreOrder(storage.get(ORDER_KEY), menu, new Date());
+    const restored = restoreOrder(storage.get(ORDER_KEY), menu);
     const before = Number(storage.get(TOTAL_KEY));
     const changed = before > 0 && before !== orderTotal(restored.lines, menu);
     // El HTML llega sin pedido; se recupera después para que coincida con el servidor.
     setLines(restored.lines);
     if (restored.removed) setNotice("Quitamos de tu pedido algo que ya no está disponible.");
     else if (changed && restored.lines.length) setNotice("Cambió un precio. Tu total ya está actualizado.");
-    setShowSauce(menu.sauceOfTheMonth.month === currentMonth(new Date()));
     setReady(true);
 
     // El botón "atrás" del teléfono cierra la ventana abierta en vez de salir del menú.
@@ -155,15 +151,7 @@ export default function OrderApp({ menu, photos, mode, phone, hours, sauceAtBuil
         {status}
       </p>
 
-      {showSauce && (
-        <SauceOfTheMonth
-          sauce={menu.sauceOfTheMonth}
-          photo={photos[menu.sauceOfTheMonth.image]}
-          onOrder={() =>
-            go({ name: "item", itemType: "product", itemId: "alitas", sauceId: menu.sauceOfTheMonth.id })
-          }
-        />
-      )}
+      <SauceOfTheMonth mode={mode} phone={phone} photo={photos[menu.sauceOfTheMonth.image]} />
 
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:gap-6 lg:px-4 lg:pb-16">
         <div>
@@ -196,7 +184,8 @@ export default function OrderApp({ menu, photos, mode, phone, hours, sauceAtBuil
           item={current}
           itemType={view.itemType}
           editing={editing}
-          sauceId={view.sauceId}
+          mode={mode}
+          phone={phone}
           photo={photos[current.image]}
           onSave={save}
           onClose={back}

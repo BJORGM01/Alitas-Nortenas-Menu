@@ -3,9 +3,9 @@ import { assertCanBuild, orderPhone, type Business } from "../../src/config/acti
 import { business } from "../../src/config/business";
 import raw from "../../src/data/menu.json";
 import source from "../../reference/menu.json";
-import { describeHours, formatNextOpening, getOpenStatus, monthName } from "../../src/domain/hours";
+import { describeHours, formatNextOpening, getOpenStatus } from "../../src/domain/hours";
 import { comboSavings, parseMenu, type Menu } from "../../src/domain/menu";
-import { buildOrderMessage, buildWhatsAppUrl, customerSchema } from "../../src/domain/message";
+import { buildOrderMessage, buildSauceQuestion, buildWhatsAppUrl, customerSchema } from "../../src/domain/message";
 import {
   addLine,
   availableSauces,
@@ -19,7 +19,6 @@ import {
 } from "../../src/domain/order";
 
 const menu = parseMenu(raw);
-const dec = new Date("2026-12-26T20:00:00-06:00");
 const broken = (change: (m: Menu) => void) => {
   const copy = structuredClone(menu);
   change(copy);
@@ -72,26 +71,30 @@ describe("opciones", () => {
   };
 
   it("exige salsa y picante, y proteína solo cuando se elige", () => {
-    expect(validateLine(draft("alitas"), menu, dec)).toEqual({
+    expect(validateLine(draft("alitas"), menu)).toEqual({
       ok: false,
       missing: ["0.sauceId", "0.spice"],
     });
-    expect(validateLine(draft("litro-norteno"), menu, dec)).toEqual({
+    expect(validateLine(draft("litro-norteno"), menu)).toEqual({
       ok: false,
       missing: ["0.protein", "0.sauceId", "0.spice"],
     });
-    expect(validateLine(draft("gringas"), menu, dec)).toEqual({ ok: true });
+    expect(validateLine(draft("gringas"), menu)).toEqual({ ok: true });
   });
 
   it("De a Dos permite dos órdenes distintas", () => {
-    expect(validateLine(draft("de-a-dos", "combo"), menu, dec)).toMatchObject({ ok: false });
-    expect(validateLine(deADos, menu, dec)).toEqual({ ok: true });
+    expect(validateLine(draft("de-a-dos", "combo"), menu)).toMatchObject({ ok: false });
+    expect(validateLine(deADos, menu)).toEqual({ ok: true });
   });
 
-  it("la salsa del mes termina con diciembre en hora local", () => {
-    const has = (iso: string) => availableSauces(menu, new Date(iso)).some((s) => s.ofTheMonth);
-    expect(has("2026-12-31T23:59:00-06:00")).toBe(true);
-    expect(has("2027-01-01T00:00:00-06:00")).toBe(false);
+  it("la salsa del mes siempre se puede elegir y llega con ese nombre", () => {
+    expect(availableSauces(menu).map((s) => s.name)).toContain("Salsa del mes");
+    const special = line({
+      itemId: "alitas",
+      portions: [{ protein: "alitas", sauceId: menu.sauceOfTheMonth.id, spice: 2 }],
+    });
+    expect(validateLine(special, menu)).toEqual({ ok: true });
+    expect(buildOrderMessage([special], menu, ana, "demo")).toContain("Salsa del mes, picante 2");
   });
 });
 
@@ -108,7 +111,7 @@ describe("pedido", () => {
   });
 
   it("recupera un pedido guardado válido", () => {
-    expect(restoreOrder(serializeOrder([deADos]), menu, dec)).toEqual({
+    expect(restoreOrder(serializeOrder([deADos]), menu)).toEqual({
       lines: [deADos],
       removed: 0,
     });
@@ -121,7 +124,7 @@ describe("pedido", () => {
     ["cantidad 21", serializeOrder([line({ qty: 21 })])],
     ["vacío", null],
   ])("descarta: %s", (_, saved) => {
-    expect(restoreOrder(saved, menu, dec)).toEqual({ lines: [], removed: 0 });
+    expect(restoreOrder(saved, menu)).toEqual({ lines: [], removed: 0 });
   });
 
   it("quita y cuenta lo que ya no se vende", () => {
@@ -131,7 +134,7 @@ describe("pedido", () => {
       { ...deADos, portions: deADos.portions.slice(1) },
       line({ itemId: "alitas", portions: [{ protein: "alitas", sauceId: "tamarindo-morita", spice: 2 }] }),
     ]);
-    expect(restoreOrder(saved, menu, new Date("2027-01-02T12:00:00-06:00"))).toEqual({
+    expect(restoreOrder(saved, menu)).toEqual({
       lines: [line()],
       removed: 3,
     });
@@ -169,12 +172,11 @@ describe("horario en texto", () => {
     expect(formatNextOpening(now, getOpenStatus(now, business.hours).nextOpening)).toBe(text);
   });
 
-  it("describe días, horas y mes", () => {
+  it("describe días y horas", () => {
     expect(describeHours(business.hours)).toEqual({
       days: "Todos los días menos miércoles",
       time: "De 7:00 p.m. a 10:30 p.m.",
     });
-    expect(monthName("2026-12")).toBe("diciembre");
   });
 });
 
@@ -208,6 +210,11 @@ Referencia: portón negro`,
     expect(url.searchParams.get("text")).toBe(message);
     expect([...url.searchParams.keys()]).toEqual(["text"]);
     expect(url.hash).toBe("");
+  });
+
+  it("pregunta por la salsa del mes y marca la demostración", () => {
+    expect(buildSauceQuestion("demo")).toBe("[DEMO] Hola, ¿cuál es la salsa del mes?");
+    expect(buildSauceQuestion("active")).toBe("Hola, ¿cuál es la salsa del mes?");
   });
 
   it("valida nombre y dirección", () => {

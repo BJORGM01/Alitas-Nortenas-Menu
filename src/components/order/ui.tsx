@@ -47,6 +47,8 @@ export function Dialog({ label, onClose, className = "", children }: DialogProps
       aria-label={label}
       onCancel={(e) => {
         e.preventDefault();
+        // React propaga el evento: sin esto, Escape cerraría también la ventana de abajo.
+        e.stopPropagation();
         onClose();
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}

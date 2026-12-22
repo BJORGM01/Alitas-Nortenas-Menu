@@ -4,7 +4,7 @@
 - Problem: the menu lives in Instagram images. It does not show combo savings, highlight the sauce of the month or help a customer put together a complete order (product, sauce, spice level).
 - Primary user: a customer in Fresnillo, Zacatecas, on a phone, either seated at the restaurant or ordering delivery. Today they read the image or ask staff, and pay cash.
 - Buyer: the restaurant owner, who has not been contacted yet. The builder will show the app in person on Saturday 2026-12-26 and try to sell it on the spot.
-- Maintainer: the builder (semi-technical, does not code). They edit prices and the sauce of the month.
+- Maintainer: the builder (semi-technical, does not code). They edit prices.
 - Success metric for v1: a first-time user completes a valid order in under 2 minutes without help, in 3 out of 3 supervised trials.
 
 ## 2. Core Loop
@@ -27,7 +27,7 @@ The app never confirms that the restaurant accepted an order. Staff do that in p
 | F-05 | WhatsApp handoff for delivery | Must | Name, address, address reference |
 | F-06 | On-screen ticket for dine-in | Must | Readable at arm's length |
 | F-07 | Demo and active modes | Must | See acceptance criteria |
-| F-08 | Cover and sauce of the month | Must | December: Tamarindo y Chile Morita |
+| F-08 | Cover and sauce of the month | Must | The flavor is never named; a button asks for it by WhatsApp (user decision, 2026-12-22) |
 | F-09 | Open/closed status, address, hours, phone | Must | Fixed to Fresnillo local time |
 | F-10 | Privacy notice | Must | Simplified notice beside the delivery form, full page at /privacidad |
 | F-11 | Stable public URL for the QR | Must | The user makes a static QR in InDesign; the app does not generate it |
@@ -57,6 +57,7 @@ Business data stays separate from components so the next client can reuse the co
 - AC-15: While the restaurant is closed, the system shall show the next opening time and a warning before sending, without blocking the order.
 - AC-16: The system shall show "Imagen ilustrativa" wherever AI-generated food images appear in product detail, and once in the footer.
 - AC-17: The system shall not transmit or store the customer's name or address, other than placing them in the WhatsApp link the customer opens.
+- AC-18: When a customer picks "Salsa del mes", the system shall ask whether they already asked which one it is, and offer to confirm it, ask by WhatsApp or choose another. It asks once per item. In demo mode the question goes to the demo number.
 
 ## 6. Edge Cases
 1. Price changed since the order was saved: recalculate and tell the customer.
@@ -67,7 +68,7 @@ Business data stays separate from components so the next client can reuse the co
 6. WhatsApp missing or blocked: copy fallback (AC-10).
 7. Image fails to load: neutral placeholder with the product name.
 8. Quantity: integers from 1 to 20. Notes: 200 characters maximum.
-9. Sauce of the month is from a past month: hide the section and the sauce option until updated.
+9. Customer returns from WhatsApp after asking about the sauce: the alert is still open, ready to confirm.
 10. Connection drops after load: the order can still be built and shown on screen.
 
 ## 7. Assumptions Log
