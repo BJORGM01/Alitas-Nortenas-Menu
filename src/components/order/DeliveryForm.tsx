@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import type { AppMode } from "../../config/mode";
 import { formatNextOpening, getOpenStatus, type Hours } from "../../domain/hours";
 import type { Menu } from "../../domain/menu";
 import { buildOrderMessage, buildWhatsAppUrl, customerSchema, type Customer } from "../../domain/message";
@@ -8,8 +7,8 @@ import { primaryButton, secondaryButton, textButton } from "./ui";
 
 type Props = {
   menu: Menu;
-  mode: AppMode;
   phone: string | null;
+  demoNote: string | null;
   hours: Hours;
   lines: OrderLine[];
   customer: Customer;
@@ -24,7 +23,7 @@ const FIELDS = [
 
 type Errors = Partial<Record<keyof Customer, string>>;
 
-export function DeliveryForm({ menu, mode, phone, hours, lines, customer, onCustomer }: Props) {
+export function DeliveryForm({ menu, phone, demoNote, hours, lines, customer, onCustomer }: Props) {
   const now = new Date();
   const { open, nextOpening } = getOpenStatus(now, hours);
   const [errors, setErrors] = useState<Errors>({});
@@ -44,7 +43,7 @@ export function DeliveryForm({ menu, mode, phone, hours, lines, customer, onCust
     }
     setErrors({});
     setCopied(null);
-    const message = buildOrderMessage(lines, menu, parsed.data, mode);
+    const message = buildOrderMessage(lines, menu, parsed.data);
     const url = phone ? buildWhatsAppUrl(message, phone) : null;
     setHandoff({ message, url });
     if (url) window.open(url, "_blank", "noopener,noreferrer");
@@ -71,11 +70,7 @@ export function DeliveryForm({ menu, mode, phone, hours, lines, customer, onCust
       className="mt-6 border-t border-line pt-6"
     >
       <h3 className="font-display text-[28px] leading-none font-extrabold text-ribbon">¿A dónde lo llevamos?</h3>
-      {mode === "demo" && (
-        <p className="mt-2 text-text-muted">
-          Es una demostración: usa datos ficticios. El mensaje le llega a quien presenta la propuesta, no al restaurante.
-        </p>
-      )}
+      {demoNote && <p className="mt-2 text-text-muted">{demoNote} Usa datos ficticios.</p>}
 
       {FIELDS.map(({ key, label, autoComplete, max }) => (
         <div key={key} className="mt-4">

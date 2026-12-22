@@ -21,7 +21,7 @@ Define these in Phase 0 and keep them current:
 - Follow TASKS.md phase by phase; stop at every CHECKPOINT for user approval.
 - Never modify anything listed under DO NOT CHANGE in TECH_SPEC.md.
 - Do not build anything in PRD section 4.
-- Demo orders must never reach the restaurant. Unknown mode means demo.
+- Demo orders reach the restaurant only while `demoToBusiness` is true in `src/config/business.ts` (user decision, 2026-12-22, for the sales visit). Messages carry no demo mark, so staff cannot tell a test from a real order: never send one in tests. Unknown mode means demo.
 - Never save or log a customer's name or address.
 - Never commit secrets. Never read or print `.env` values.
 - Never invent prices, piece counts, ratings, promotions or business facts. Ask or mark as pending.

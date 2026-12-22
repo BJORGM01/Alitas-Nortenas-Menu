@@ -6,6 +6,7 @@ export const business: Business = {
   address: "Javier Mina #103, Fresnillo, Zacatecas",
   phone: "4931433020",
   whatsappVerified: true,
+  demoToBusiness: true,
   hours: { days: [0, 1, 2, 4, 5, 6], open: "19:00", close: "22:30" },
   hoursConfirmed: false,
   privacyContact: null,

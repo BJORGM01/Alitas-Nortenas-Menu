@@ -48,10 +48,10 @@ No HTTP endpoints in v1. Internal contracts:
 - `validateLine(line, menu): { ok: true } | { ok: false, missing: string[] }`.
 - `getOpenStatus(now: Date, hours): { open: boolean, nextOpening: Date }`. Uses America/Mexico_City.
 - `buildWhatsAppUrl(message, phone): string`. `https://wa.me/<52 + 10 digits>?text=<encodeURIComponent(message)>`.
-- `buildOrderMessage(order, menu, customer, mode): string`. Example:
+- `buildOrderMessage(order, menu, customer): string`. Example:
 
 ```
-[DEMO] *Pedido a domicilio*
+*Pedido a domicilio*
 Alitas Norteñas
 
 1 x De a Dos - $430
@@ -73,7 +73,7 @@ Locked without explicit user approval:
 - Menu names, prices and combo contents.
 - Order schema in DATA_MODEL.md.
 - No database, login, payment or API.
-- Demo orders never go to the restaurant's number.
+- Demo orders go to the restaurant's number only with `demoToBusiness: true` (approved by the user, 2026-12-22). Messages carry no demo mark (user decision).
 - Name and address are never persisted, logged or sent to any service other than the WhatsApp link the customer opens.
 - Colors and typography in DESIGN.md.
 

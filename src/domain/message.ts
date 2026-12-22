@@ -1,5 +1,4 @@
 import { z } from "zod";
-import type { AppMode } from "../config/mode";
 import { findItem, money, type Menu } from "./menu";
 import { orderTotal, type OrderLine, type Portion } from "./order";
 
@@ -36,7 +35,6 @@ export function buildOrderMessage(
   lines: OrderLine[],
   menu: Menu,
   customer: Customer,
-  mode: AppMode,
 ): string {
   const body = lines.flatMap((line) => {
     const item = findItem(menu, line.itemType, line.itemId);
@@ -48,7 +46,7 @@ export function buildOrderMessage(
     ];
   });
   return [
-    `${mode === "demo" ? "[DEMO] " : ""}*Pedido a domicilio*`,
+    "*Pedido a domicilio*",
     "Alitas Norteñas",
     "",
     ...body,
@@ -63,9 +61,7 @@ export function buildOrderMessage(
 }
 
 /** Pregunta que se manda desde el botón de la salsa del mes. */
-export function buildSauceQuestion(mode: AppMode): string {
-  return `${mode === "demo" ? "[DEMO] " : ""}Hola, ¿cuál es la salsa del mes?`;
-}
+export const SAUCE_QUESTION = "Hola, ¿cuál es la salsa del mes?";
 
 export function buildWhatsAppUrl(message: string, phone: string): string {
   if (!/^52\d{10}$/.test(phone)) throw new Error("El WhatsApp debe ser 52 más 10 dígitos");

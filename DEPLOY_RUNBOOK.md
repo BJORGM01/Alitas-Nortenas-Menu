@@ -24,7 +24,7 @@ These are public settings, not secrets. A change needs a new deploy.
 6. Smoke test:
    - Demo notice and `noindex` are present.
    - A dine-in ticket shows the right total.
-   - A delivery order opens the builder's WhatsApp with `[DEMO]`.
+   - A delivery order opens the restaurant's WhatsApp, with no demo mark, while `demoToBusiness` is true. Do not press send before the visit.
    - Security headers are present.
 7. Give the user the final URL. They make a static QR in InDesign and scan it before printing. The QR itself does not expire, but it stops working if the URL changes or the site is paused.
 

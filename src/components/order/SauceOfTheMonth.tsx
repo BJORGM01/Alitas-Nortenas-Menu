@@ -1,29 +1,24 @@
-import type { AppMode } from "../../config/mode";
-import { buildSauceQuestion, buildWhatsAppUrl } from "../../domain/message";
+import { buildWhatsAppUrl, SAUCE_QUESTION } from "../../domain/message";
 import { Dialog, FoodPhoto, primaryButton, secondaryButton, textButton, type Photo } from "./ui";
 
-/** A quién se le pregunta: en demo, a quien presenta la propuesta; nunca al negocio. */
-export type AskProps = { mode: AppMode; phone: string | null };
+/** demoNote explica en la demo a quién le llega la pregunta. */
+export type AskProps = { phone: string | null; demoNote: string | null };
 
-function AskButton({ mode, phone, label, className }: AskProps & { label: string; className: string }) {
+function AskButton({ phone, demoNote, label, className }: AskProps & { label: string; className: string }) {
   if (!phone) {
     return <p className="text-text-muted">Esta demostración todavía no tiene un WhatsApp para preguntar.</p>;
   }
   return (
     <div>
       <a
-        href={buildWhatsAppUrl(buildSauceQuestion(mode), phone)}
+        href={buildWhatsAppUrl(SAUCE_QUESTION, phone)}
         target="_blank"
         rel="noopener noreferrer"
         className={`${className} inline-flex items-center justify-center text-center`}
       >
         {label}
       </a>
-      {mode === "demo" && (
-        <p className="mt-2 text-sm text-text-muted">
-          Demostración: el mensaje le llega a quien presenta la propuesta, no al restaurante.
-        </p>
-      )}
+      {demoNote && <p className="mt-2 text-sm text-text-muted">{demoNote}</p>}
     </div>
   );
 }

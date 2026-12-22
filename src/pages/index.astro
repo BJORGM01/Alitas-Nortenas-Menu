@@ -7,7 +7,7 @@ import Footer from "../components/Footer.astro";
 import OpenStatus from "../components/OpenStatus";
 import OrderApp from "../components/order/OrderApp";
 import type { Photo } from "../components/order/ui";
-import { orderPhone } from "../config/activation";
+import { demoNote, orderPhone } from "../config/activation";
 import { business } from "../config/business";
 import { appMode } from "../config/mode";
 import rawMenu from "../data/menu.json";
@@ -54,6 +54,7 @@ const phone = orderPhone(appMode, business, import.meta.env.PUBLIC_DEMO_WHATSAPP
       photos={photos}
       mode={appMode}
       phone={phone}
+      demoNote={demoNote(appMode, business)}
       hours={business.hours}
     />
   </main>

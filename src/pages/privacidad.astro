@@ -1,10 +1,12 @@
 ---
+import { demoNote } from "../config/activation";
 import { business } from "../config/business";
 import { appMode } from "../config/mode";
 import Base from "../layouts/Base.astro";
 
 const h2 = "mt-10 font-display text-[28px] leading-none font-extrabold text-ribbon";
 const contact = business.privacyContact?.trim();
+const note = demoNote(appMode, business);
 ---
 
 <Base
@@ -22,12 +24,7 @@ const contact = business.privacyContact?.trim();
       Aviso de privacidad
     </h1>
     {
-      appMode === "demo" && (
-        <p class="mt-5 rounded-md border border-ribbon p-4">
-          Esta es una demostración. Los pedidos de prueba le llegan a quien presenta la propuesta, no
-          a {business.name}. Usa datos ficticios.
-        </p>
-      )
+      note && <p class="mt-5 rounded-md border border-ribbon p-4">{note} Usa datos ficticios.</p>
     }
 
     <h2 class={h2}>Quién es responsable</h2>

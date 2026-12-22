@@ -28,13 +28,13 @@ test("cerrado: dice cuándo abre y avisa sin bloquear el pedido", async ({ page 
   await expect(page.getByRole("button", { name: "Continuar en WhatsApp" })).toBeEnabled();
 });
 
-const QUESTION = `https://wa.me/525500000000?text=${encodeURIComponent("[DEMO] Hola, ¿cuál es la salsa del mes?")}`;
+const QUESTION = `https://wa.me/524931433020?text=${encodeURIComponent("Hola, ¿cuál es la salsa del mes?")}`;
 
 test("la portada pregunta por la salsa del mes, en cualquier fecha", async ({ page }) => {
   await openAt(page, "2027-05-02T20:00:00-06:00");
   const section = page.getByRole("region", { name: "Pregunta por la salsa del mes" });
   await expect(section.getByRole("link", { name: "Preguntar por WhatsApp" })).toHaveAttribute("href", QUESTION);
-  await expect(section).toContainText("no al restaurante");
+  await expect(section).toContainText("sí llega al WhatsApp del restaurante");
 });
 
 test("elegir la salsa del mes pide confirmar o preguntar", async ({ page, context }) => {
@@ -79,6 +79,9 @@ test("contacto y aviso de privacidad", async ({ page }) => {
   await expect(footer).toContainText("Javier Mina #103");
   await expect(footer).toContainText("Todos los días menos miércoles");
   await expect(footer.getByRole("link", { name: /Llamar/ })).toHaveAttribute("href", "tel:+524931433020");
+  const credit = footer.getByRole("link", { name: "Áurea Studio" });
+  await expect(credit).toHaveAttribute("href", "https://www.instagram.com/aurea_studio35/");
+  await expect(credit).toHaveAttribute("target", "_blank");
   await footer.getByRole("link", { name: "Aviso de privacidad" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Aviso de privacidad" })).toBeVisible();
   await expect(page.getByText("Propuesta de demostración")).toBeVisible();

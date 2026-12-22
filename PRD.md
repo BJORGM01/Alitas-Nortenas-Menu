@@ -51,13 +51,13 @@ Business data stays separate from components so the next client can reuse the co
 - AC-09: The delivery message and screen shall state "Envío: por confirmar con el negocio" and shall not add a fee to the total.
 - AC-10: If WhatsApp does not open, then the system shall offer "Copiar pedido" and show the phone number.
 - AC-11: When "En el local" is chosen, the system shall show the ticket with items, options, notes, total and the time it was generated.
-- AC-12: While in demo mode, the system shall show "Propuesta de demostración" on every page, send orders only to the demo number, start the message with "[DEMO]" and emit `noindex, nofollow`.
+- AC-12: While in demo mode, the system shall show "Propuesta de demostración" on every page, send orders to the restaurant when `demoToBusiness` is true or else to the demo number, say on screen who receives them and emit `noindex, nofollow`.
 - AC-13: While in active mode, the system shall hide the demo notice, use the business number and allow indexing.
 - AC-14: If active mode is built without a verified WhatsApp number, confirmed hours and a privacy contact, then the build shall fail with a message naming what is missing.
 - AC-15: While the restaurant is closed, the system shall show the next opening time and a warning before sending, without blocking the order.
 - AC-16: The system shall show "Imagen ilustrativa" wherever AI-generated food images appear in product detail, and once in the footer.
 - AC-17: The system shall not transmit or store the customer's name or address, other than placing them in the WhatsApp link the customer opens.
-- AC-18: When a customer picks "Salsa del mes", the system shall ask whether they already asked which one it is, and offer to confirm it, ask by WhatsApp or choose another. It asks once per item. In demo mode the question goes to the demo number.
+- AC-18: When a customer picks "Salsa del mes", the system shall ask whether they already asked which one it is, and offer to confirm it, ask by WhatsApp or choose another. It asks once per item. The question goes to the same number as orders.
 
 ## 6. Edge Cases
 1. Price changed since the order was saved: recalculate and tell the customer.
@@ -97,6 +97,7 @@ Business data stays separate from components so the next client can reuse the co
 - Core loop works on the deployed demo URL from a real Android phone and a real iPhone.
 - All Must features pass their acceptance criteria.
 - Security audit has no critical or high findings.
-- Demo order reaches the builder's WhatsApp, never the restaurant's.
+- Demo order reaches the number set by `demoToBusiness`.
+- Footer credits Áurea Studio with a link to its Instagram.
 - QR opens the demo URL.
 - Active mode has been tested locally, so activation after payment only needs verified data and hosting changes.

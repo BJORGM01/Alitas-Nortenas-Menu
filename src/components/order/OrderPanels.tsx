@@ -10,8 +10,8 @@ import { CloseButton, Dialog, primaryButton, secondaryButton, Stepper, textButto
 
 type SheetProps = {
   menu: Menu;
-  mode: AppMode;
   phone: string | null;
+  demoNote: string | null;
   hours: Hours;
   lines: OrderLine[];
   customer: Customer;

@@ -38,7 +38,7 @@ const radio = "absolute inset-0 size-full cursor-pointer opacity-0";
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-export function ItemSheet({ menu, item, itemType, editing, mode, phone, photo, onSave, onClose }: Props) {
+export function ItemSheet({ menu, item, itemType, editing, phone, demoNote, photo, onSave, onClose }: Props) {
   const special = menu.sauceOfTheMonth.id;
   const [portions, setPortions] = useState<PortionDraft[]>(editing?.portions ?? emptyPortions(item));
   /** Orden que espera confirmar la salsa del mes. */
@@ -210,8 +210,8 @@ export function ItemSheet({ menu, item, itemType, editing, mode, phone, photo, o
       </form>
       {asking !== null && (
         <ConfirmSauce
-          mode={mode}
           phone={phone}
+          demoNote={demoNote}
           onConfirm={() => {
             setConfirmed(true);
             choose(asking, { sauceId: special });

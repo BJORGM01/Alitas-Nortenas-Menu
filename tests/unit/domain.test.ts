@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { assertCanBuild, orderPhone, type Business } from "../../src/config/activation";
+import { assertCanBuild, demoNote, orderPhone, type Business } from "../../src/config/activation";
 import { business } from "../../src/config/business";
 import raw from "../../src/data/menu.json";
 import source from "../../reference/menu.json";
 import { describeHours, formatNextOpening, getOpenStatus } from "../../src/domain/hours";
 import { comboSavings, parseMenu, type Menu } from "../../src/domain/menu";
-import { buildOrderMessage, buildSauceQuestion, buildWhatsAppUrl, customerSchema } from "../../src/domain/message";
+import { buildOrderMessage, buildWhatsAppUrl, customerSchema } from "../../src/domain/message";
 import {
   addLine,
   availableSauces,
@@ -94,7 +94,7 @@ describe("opciones", () => {
       portions: [{ protein: "alitas", sauceId: menu.sauceOfTheMonth.id, spice: 2 }],
     });
     expect(validateLine(special, menu)).toEqual({ ok: true });
-    expect(buildOrderMessage([special], menu, ana, "demo")).toContain("Salsa del mes, picante 2");
+    expect(buildOrderMessage([special], menu, ana)).toContain("Salsa del mes, picante 2");
   });
 });
 
@@ -182,8 +182,8 @@ describe("horario en texto", () => {
 
 describe("mensaje de WhatsApp", () => {
   it("coincide con el ejemplo aprobado", () => {
-    expect(buildOrderMessage([deADos, line({ notes: "de cola" })], menu, ana, "demo")).toBe(
-      `[DEMO] *Pedido a domicilio*
+    expect(buildOrderMessage([deADos, line({ notes: "de cola" })], menu, ana)).toBe(
+      `*Pedido a domicilio*
 Alitas Norteñas
 
 1 x De a Dos - $430
@@ -199,22 +199,16 @@ Nombre: Ana
 Dirección: Calle Ejemplo 10
 Referencia: portón negro`,
     );
-    expect(buildOrderMessage([line()], menu, ana, "active")).not.toContain("DEMO");
   });
 
   it("conserva símbolos, emojis y saltos de línea", () => {
     const notes = "Sin apio & extra #1 🌶️\ngracias";
-    const message = buildOrderMessage([line({ notes })], menu, ana, "demo");
+    const message = buildOrderMessage([line({ notes })], menu, ana);
     const url = new URL(buildWhatsAppUrl(message, "525500000000"));
     expect(url.origin + url.pathname).toBe("https://wa.me/525500000000");
     expect(url.searchParams.get("text")).toBe(message);
     expect([...url.searchParams.keys()]).toEqual(["text"]);
     expect(url.hash).toBe("");
-  });
-
-  it("pregunta por la salsa del mes y marca la demostración", () => {
-    expect(buildSauceQuestion("demo")).toBe("[DEMO] Hola, ¿cuál es la salsa del mes?");
-    expect(buildSauceQuestion("active")).toBe("Hola, ¿cuál es la salsa del mes?");
   });
 
   it("valida nombre y dirección", () => {
@@ -240,10 +234,16 @@ describe("activación", () => {
     expect(() => assertCanBuild("demo", business)).not.toThrow();
   });
 
-  it("en demo nunca usa el número del negocio", () => {
-    expect(orderPhone("demo", business, "525500000000")).toBe("525500000000");
-    expect(orderPhone("demo", business, undefined)).toBeNull();
-    expect(orderPhone("demo", business, `52${business.phone}`)).toBeNull();
+  it("en demo solo usa el número del negocio con permiso explícito, y lo dice", () => {
+    const open = { ...business, demoToBusiness: true };
+    const closed = { ...business, demoToBusiness: false };
+    expect(orderPhone("demo", open, "525500000000")).toBe("524931433020");
+    expect(demoNote("demo", open)).toContain("sí llega al WhatsApp del restaurante");
+    expect(orderPhone("demo", closed, "525500000000")).toBe("525500000000");
+    expect(orderPhone("demo", closed, undefined)).toBeNull();
+    expect(orderPhone("demo", closed, `52${business.phone}`)).toBeNull();
+    expect(demoNote("demo", closed)).toContain("no al restaurante");
+    expect(demoNote("active", ready)).toBeNull();
     expect(orderPhone("active", ready, "525500000000")).toBe("524931433020");
   });
 });

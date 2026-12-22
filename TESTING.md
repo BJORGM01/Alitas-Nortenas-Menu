@@ -11,7 +11,7 @@
 2. Delivery: De a Dos with two different portions plus Refresco. Message is complete and total is $460.
 3. Missing sauce: item is not added; the missing choice is named and focused.
 4. Reload: order remains; name and address do not.
-5. Demo: notice visible, `noindex` present, message starts with `[DEMO]`, and the number is the demo one.
+5. Demo: notice visible, `noindex` present, message without demo mark, and the number follows `demoToBusiness`.
 6. Active test build with fixture data: no notice, business fixture number, indexable.
 7. WhatsApp failure: copy fallback and phone are visible.
 
@@ -34,7 +34,7 @@ Login and payment: not applicable for v1.
 - [ ] All unit and E2E tests pass.
 - [ ] Lighthouse mobile: performance and accessibility >= 90 on menu and privacy pages.
 - [ ] Android and iPhone: both order paths, using mobile data.
-- [ ] Demo message arrives at the builder's WhatsApp.
+- [ ] Demo message opens the restaurant's WhatsApp. It has no demo mark. Send it only with the owner present.
 - [ ] Keyboard-only pass and text at 200 percent zoom.
 - [ ] Every price compared with the original menu images by a person.
 - [ ] Every photo compared with the dish description.

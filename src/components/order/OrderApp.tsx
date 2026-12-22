@@ -32,6 +32,7 @@ type Props = {
   photos: Record<string, Photo>;
   mode: AppMode;
   phone: string | null;
+  demoNote: string | null;
   hours: Hours;
 };
 
@@ -60,7 +61,7 @@ const watchWidth = (notify: () => void) => {
   return () => query.removeEventListener("change", notify);
 };
 
-export default function OrderApp({ menu, photos, mode, phone, hours }: Props) {
+export default function OrderApp({ menu, photos, mode, phone, demoNote, hours }: Props) {
   const [lines, setLines] = useState<OrderLine[]>([]);
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState("");
@@ -120,8 +121,8 @@ export default function OrderApp({ menu, photos, mode, phone, hours }: Props) {
 
   const orderProps = {
     menu,
-    mode,
     phone,
+    demoNote,
     hours,
     lines,
     customer,
@@ -151,7 +152,7 @@ export default function OrderApp({ menu, photos, mode, phone, hours }: Props) {
         {status}
       </p>
 
-      <SauceOfTheMonth mode={mode} phone={phone} photo={photos[menu.sauceOfTheMonth.image]} />
+      <SauceOfTheMonth phone={phone} demoNote={demoNote} photo={photos[menu.sauceOfTheMonth.image]} />
 
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:gap-6 lg:px-4 lg:pb-16">
         <div>
@@ -184,8 +185,8 @@ export default function OrderApp({ menu, photos, mode, phone, hours }: Props) {
           item={current}
           itemType={view.itemType}
           editing={editing}
-          mode={mode}
           phone={phone}
+          demoNote={demoNote}
           photo={photos[current.image]}
           onSave={save}
           onClose={back}

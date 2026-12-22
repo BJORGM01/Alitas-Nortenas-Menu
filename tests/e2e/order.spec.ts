@@ -60,9 +60,10 @@ test("domicilio: combo con dos órdenes distintas hasta WhatsApp", async ({ page
   await expect.poll(() => whatsapp.length).toBe(1);
 
   const url = new URL(whatsapp[0]);
-  expect(url.pathname).toBe("/525500000000");
+  expect(url.pathname).toBe("/524931433020");
   const text = url.searchParams.get("text")!;
-  expect(text).toContain("[DEMO]");
+  expect(text).toMatch(/^\*Pedido a domicilio\*/);
+  expect(text).not.toContain("DEMO");
   expect(text).toContain("Orden 1: Alitas, Mango Habanero, picante 3");
   expect(text).toContain("Orden 2: Boneless, BBQ, picante 1");
   expect(text).toContain("*Total: $460*");
