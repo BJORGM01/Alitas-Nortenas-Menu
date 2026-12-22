@@ -1,0 +1,63 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import logo from "../../reference/logo-recortado.webp";
+import Cover from "../components/Cover.astro";
+import Footer from "../components/Footer.astro";
+import OpenStatus from "../components/OpenStatus";
+import OrderApp from "../components/order/OrderApp";
+import type { Photo } from "../components/order/ui";
+import { orderPhone } from "../config/activation";
+import { business } from "../config/business";
+import { appMode } from "../config/mode";
+import rawMenu from "../data/menu.json";
+import { currentMonth } from "../domain/hours";
+import { parseMenu } from "../domain/menu";
+import Base from "../layouts/Base.astro";
+
+const menu = parseMenu(rawMenu);
+const files = import.meta.glob<{ default: ImageMetadata }>("../../reference/photos/*.webp", {
+  eager: true,
+});
+
+const photos: Record<string, Photo> = {};
+for (const item of [...menu.products, ...menu.combos, menu.sauceOfTheMonth]) {
+  const file = files[`../../reference/photos/${item.image}.webp`];
+  if (!file) continue;
+  const image = await getImage({ src: file.default, width: 640, format: "webp", quality: 72 });
+  photos[item.image] = {
+    src: image.src,
+    width: image.attributes.width,
+    height: image.attributes.height,
+  };
+}
+
+const smallLogo = await getImage({ src: logo, width: 216, format: "webp" });
+const phone = orderPhone(appMode, business, import.meta.env.PUBLIC_DEMO_WHATSAPP);
+---
+
+<Base
+  title="Alitas Norteñas | Menú"
+  description="Alitas, boneless, hamburguesas y combos en Fresnillo. Elige tu salsa y arma tu pedido."
+>
+  <header class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+    <img src={smallLogo.src} width="72" height="73" alt="" class="w-18" />
+    <div>
+      <p class="font-display text-[28px] leading-none font-extrabold text-ribbon">Alitas Norteñas</p>
+      <OpenStatus client:load hours={business.hours} />
+    </div>
+  </header>
+  <main>
+    <Cover />
+    <OrderApp
+      client:load
+      menu={menu}
+      photos={photos}
+      mode={appMode}
+      phone={phone}
+      hours={business.hours}
+      sauceAtBuild={menu.sauceOfTheMonth.month === currentMonth(new Date())}
+    />
+  </main>
+  <Footer />
+</Base>

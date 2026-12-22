@@ -1,0 +1,50 @@
+---
+import { Horseshoe } from "./order/motifs";
+import { business } from "../config/business";
+import { describeHours } from "../domain/hours";
+
+const hours = describeHours(business.hours);
+const phone = business.phone.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3");
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${business.name}, ${business.address}`,
+)}`;
+const link =
+  "inline-flex min-h-11 items-center font-medium underline decoration-control underline-offset-4 hover:decoration-salsa";
+const heading = "font-display text-[28px] leading-none font-extrabold text-ribbon";
+---
+
+<footer class="relative overflow-hidden border-t border-line bg-ink-raised">
+  <Horseshoe className="absolute -right-12 bottom-48 w-44 rotate-12 text-line md:hidden" />
+  <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-32 lg:pb-12">
+    <div class="grid gap-10 md:grid-cols-3">
+      <section>
+        <h2 class={heading}>Dónde estamos</h2>
+        <address class="mt-3 not-italic">{business.address}</address>
+        <a href={map} target="_blank" rel="noopener noreferrer" class={link}>Abrir en Google Maps</a>
+      </section>
+      <section>
+        <h2 class={heading}>Horario</h2>
+        <p class="mt-3">{hours.days}</p>
+        <p>{hours.time}</p>
+        {
+          !business.hoursConfirmed && (
+            <p class="mt-1 text-text-muted">Tomado de sus redes, por confirmar con el negocio</p>
+          )
+        }
+      </section>
+      <section>
+        <h2 class={heading}>Contacto</h2>
+        <ul class="mt-1">
+          <li><a href={`tel:+52${business.phone}`} class={link}>Llamar al {phone}</a></li>
+          <li>
+            <a href={business.instagram} target="_blank" rel="noopener noreferrer" class={link}>
+              Instagram
+            </a>
+          </li>
+          <li><a href="/privacidad" class={link}>Aviso de privacidad</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="mt-10 text-sm text-text-muted">Las fotos de los platillos son imágenes ilustrativas.</p>
+  </div>
+</footer>

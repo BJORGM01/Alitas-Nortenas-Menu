@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/big-shoulders";
+
+@theme {
+  --color-ink: #0b0e1f;
+  --color-ink-raised: #161b33;
+  --color-line: #343b5c;
+  --color-control: #7f88ad;
+  --color-salsa: #ff6d10;
+  --color-ribbon: #f6dfc0;
+  --color-celery: #a3d912;
+  --color-text: #f4f1ea;
+  --color-text-muted: #b9bdd0;
+  --color-error: #ff8a7a;
+  --font-display: "Big Shoulders Variable", sans-serif;
+  --font-body: "Archivo Variable", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ribbon);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .sheet {
+    width: 100%;
+    max-width: 36rem;
+    max-height: 94dvh;
+    margin: auto auto 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-ink-raised);
+    color: var(--color-text);
+    animation: rise 220ms ease-out;
+  }
+
+  .sheet::backdrop {
+    background: rgb(4 5 12 / 80%);
+  }
+
+  .ticket-screen {
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background: var(--color-ink);
+  }
+
+  /* Orilla inferior cortada, como hoja de comanda. */
+  .ticket {
+    --tooth: 14px;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+        calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  }
+}
+
+.bump {
+  animation: bump 180ms ease-out;
+}
+
+@keyframes bump {
+  from {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .sheet:not(.ticket-screen) {
+    margin: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sheet,
+  .bump {
+    animation: none;
+  }
+}

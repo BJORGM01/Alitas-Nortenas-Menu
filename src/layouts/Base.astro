@@ -1,0 +1,72 @@
+---
+import { getImage } from "astro:assets";
+import logo from "../../reference/logo-recortado.webp";
+import sharePhoto from "../../reference/photos/combo-la-cuadrilla.webp";
+import { assertCanBuild } from "../config/activation";
+import { business } from "../config/business";
+import { appMode } from "../config/mode";
+import "../styles/global.css";
+
+assertCanBuild(appMode, business);
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const icon = await getImage({ src: logo, width: 96, format: "png" });
+const share = await getImage({
+  src: sharePhoto,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpeg",
+  quality: 76,
+});
+
+// La vista previa necesita direcciones completas; sin PUBLIC_SITE_URL no se incluye.
+const site: string | undefined = import.meta.env.PUBLIC_SITE_URL || undefined;
+const absolute = (path: string) => new URL(path, site).href;
+const shareDescription =
+  appMode === "demo" ? `Propuesta de demostración. ${description}` : description;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {appMode === "demo" && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    <meta name="description" content={shareDescription} />
+    <meta name="theme-color" content="#0b0e1f" />
+    <link rel="icon" type="image/png" href={icon.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={shareDescription} />
+    {
+      site && (
+        <>
+          <link rel="canonical" href={absolute(Astro.url.pathname)} />
+          <meta property="og:url" content={absolute(Astro.url.pathname)} />
+          <meta property="og:image" content={absolute(share.src)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content="Combo La Cuadrilla de Alitas Norteñas" />
+        </>
+      )
+    }
+  </head>
+  <body>
+    {
+      appMode === "demo" && (
+        <p class="bg-ribbon px-4 py-2 text-center text-sm font-medium text-ink">
+          Propuesta de demostración
+        </p>
+      )
+    }
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,69 @@
+---
+import { Image } from "astro:assets";
+import portada from "../../reference/photos/portada.webp";
+---
+
+<section class="relative pt-16 md:pt-0 md:mx-auto md:grid md:max-w-6xl md:grid-cols-2 md:items-center md:px-4">
+  <div class="absolute inset-x-0 top-0 z-1 px-4 pt-5 md:static md:px-0">
+    <h1 class="font-display text-[56px] leading-[0.95] font-extrabold text-balance text-ribbon">
+      Alitas con salsa de verdad, a tu manera
+    </h1>
+    <div class="mt-8 hidden gap-3 md:flex">
+      <a href="#comida" class="cover-primary">Arma tu pedido</a>
+      <a href="#combos" class="cover-secondary">Ver combos</a>
+    </div>
+  </div>
+  <Image
+    src={portada}
+    widths={[480, 720, 928]}
+    sizes="(min-width: 768px) 512px, 100vw"
+    format="webp"
+    quality={72}
+    loading="eager"
+    fetchpriority="high"
+    alt="Canasta de alitas bañadas en salsa, con zanahoria y apio"
+    class="cover-photo aspect-[3/4] w-full object-cover object-bottom md:aspect-[4/5]"
+  />
+  <div class="grid grid-cols-2 gap-3 px-4 py-5 md:hidden">
+    <a href="#comida" class="cover-primary">Arma tu pedido</a>
+    <a href="#combos" class="cover-secondary">Ver combos</a>
+  </div>
+</section>
+
+<style>
+  /* Disuelve la orilla superior de la foto en el fondo de la página. */
+  .cover-photo {
+    mask-image: linear-gradient(transparent, #000 25%);
+  }
+
+  .cover-primary,
+  .cover-secondary {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .cover-primary {
+    background: var(--color-salsa);
+    color: var(--color-ink);
+  }
+
+  .cover-primary:hover {
+    background: #ff8638;
+  }
+
+  .cover-secondary {
+    border: 1px solid var(--color-control);
+  }
+
+  .cover-secondary:hover {
+    border-color: var(--color-ribbon);
+    color: var(--color-ribbon);
+  }
+</style>

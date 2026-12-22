@@ -1,0 +1,64 @@
+{
+  "currency": "MXN",
+  "categories": [
+    { "id": "combos", "name": "Combos" },
+    { "id": "comida", "name": "Comida" },
+    { "id": "papas", "name": "Papas" },
+    { "id": "snacks", "name": "Snacks" },
+    { "id": "bebidas", "name": "Bebidas" }
+  ],
+  "sauces": [
+    { "id": "bbq", "name": "BBQ", "description": "Clásica y ahumada con un toque dulce", "starred": false },
+    { "id": "lemon-pepper", "name": "Lemon Pepper", "description": "Fresca, con un toque cítrico de limón y pimienta", "starred": false },
+    { "id": "bufalo", "name": "Búfalo", "description": "Picante tradicional con un toque intenso y auténtico", "starred": false },
+    { "id": "cajun", "name": "Cajún", "description": "Mezcla de especias cajún con chiles ahumados en polvo", "starred": false },
+    { "id": "bbq-moras", "name": "BBQ Moras", "description": "El sabor ahumado de la BBQ con el toque ácido y natural de la mora", "starred": true },
+    { "id": "bufalo-moras", "name": "Búfalo Moras", "description": "El picante clásico de la búfalo con el toque ácido y natural de la mora", "starred": true },
+    { "id": "mango-habanero", "name": "Mango Habanero", "description": "La dulzura del mango natural con el picante del habanero", "starred": true }
+  ],
+  "sauceOfTheMonth": {
+    "id": "tamarindo-morita",
+    "name": "Tamarindo y Chile Morita",
+    "description": "Picor medio, sabor ahumado, toque acidito y textura suave",
+    "month": "2026-12",
+    "image": "salsa-del-mes"
+  },
+  "products": [
+    { "id": "litro-norteno", "category": "comida", "name": "Litro Norteño", "description": "Alitas o boneless con papas", "price": 160, "starred": true, "portions": 1, "proteinChoice": true, "image": "litro-norteno" },
+    { "id": "alitas", "category": "comida", "name": "Alitas", "description": "", "price": 160, "starred": false, "portions": 1, "proteinChoice": false, "image": "alitas" },
+    { "id": "boneless", "category": "comida", "name": "Boneless", "description": "", "price": 160, "starred": false, "portions": 1, "proteinChoice": false, "image": "boneless" },
+    { "id": "gringas", "category": "comida", "name": "Gringas", "description": "3 gringas de carne adobada", "price": 150, "starred": true, "portions": 0, "proteinChoice": false, "image": "gringas" },
+    { "id": "hamburguesa", "category": "comida", "name": "Hamburguesa", "description": "Con papas", "price": 115, "starred": false, "portions": 0, "proteinChoice": false, "image": "hamburguesa" },
+    { "id": "hamburguesa-ranchera", "category": "comida", "name": "Hamburguesa Ranchera", "description": "Hamburguesa con adobada y papas", "price": 140, "starred": true, "portions": 0, "proteinChoice": false, "image": "hamburguesa-ranchera" },
+    { "id": "papas-francesas", "category": "papas", "name": "Papas Francesas", "description": "", "price": 80, "starred": false, "portions": 0, "proteinChoice": false, "image": "papas-francesas" },
+    { "id": "papas-gajo", "category": "papas", "name": "Papas Gajo", "description": "", "price": 90, "starred": false, "portions": 0, "proteinChoice": false, "image": "papas-gajo" },
+    { "id": "papas-salseadas", "category": "papas", "name": "Papas Salseadas", "description": "", "price": 100, "starred": false, "portions": 0, "proteinChoice": false, "image": "papas-salseadas" },
+    { "id": "papas-con-queso", "category": "papas", "name": "Papas con Queso", "description": "", "price": 100, "starred": false, "portions": 0, "proteinChoice": false, "image": "papas-con-queso" },
+    { "id": "papas-rancheras", "category": "papas", "name": "Papas Rancheras", "description": "Papas gajo salseadas, carne adobada y queso amarillo", "price": 140, "starred": true, "portions": 0, "proteinChoice": false, "image": "papas-rancheras" },
+    { "id": "dedos-de-queso", "category": "snacks", "name": "Dedos de Queso", "description": "", "price": 100, "starred": true, "portions": 0, "proteinChoice": false, "image": "dedos-de-queso" },
+    { "id": "salchi-papas", "category": "snacks", "name": "Salchi-papas", "description": "", "price": 90, "starred": false, "portions": 0, "proteinChoice": false, "image": "salchi-papas" },
+    { "id": "salchipulpos", "category": "snacks", "name": "Salchipulpos", "description": "", "price": 80, "starred": false, "portions": 0, "proteinChoice": false, "image": "salchipulpos" },
+    { "id": "refresco", "category": "bebidas", "name": "Refresco", "description": "", "price": 30, "starred": false, "portions": 0, "proteinChoice": false, "image": "refresco" },
+    { "id": "arizona", "category": "bebidas", "name": "Arizona", "description": "", "price": 30, "starred": false, "portions": 0, "proteinChoice": false, "image": "arizona" },
+    { "id": "soda-italiana", "category": "bebidas", "name": "Soda Italiana", "description": "", "price": 70, "starred": true, "portions": 0, "proteinChoice": false, "image": "soda-italiana" },
+    { "id": "agua-del-dia", "category": "bebidas", "name": "Agua del Día", "description": "Medio litro", "price": 30, "starred": true, "portions": 0, "proteinChoice": false, "image": "agua-del-dia" }
+  ],
+  "combos": [
+    {
+      "id": "pal-patron", "name": "Pal Patrón", "price": 175, "portions": 1, "proteinChoice": true, "image": "combo-pal-patron",
+      "items": [ { "productId": "litro-norteno", "qty": 1 }, { "productId": "agua-del-dia", "qty": 1 } ]
+    },
+    {
+      "id": "pa-los-compas", "name": "Pa los Compas", "price": 310, "portions": 1, "proteinChoice": true, "image": "combo-pa-los-compas",
+      "items": [ { "productId": "alitas", "qty": 1 }, { "productId": "hamburguesa", "qty": 1 }, { "productId": "papas-francesas", "qty": 1 } ]
+    },
+    {
+      "id": "de-a-dos", "name": "De a Dos", "price": 430, "portions": 2, "proteinChoice": true, "image": "combo-de-a-dos",
+      "items": [ { "productId": "alitas", "qty": 2 }, { "productId": "papas-francesas", "qty": 1 }, { "productId": "agua-del-dia", "qty": 2 } ]
+    },
+    {
+      "id": "la-cuadrilla", "name": "La Cuadrilla", "price": 570, "portions": 1, "proteinChoice": true, "image": "combo-la-cuadrilla",
+      "items": [ { "productId": "alitas", "qty": 1 }, { "productId": "hamburguesa", "qty": 1 }, { "productId": "gringas", "qty": 1 }, { "productId": "papas-francesas", "qty": 1 }, { "productId": "papas-gajo", "qty": 1 }, { "productId": "dedos-de-queso", "qty": 1 }, { "productId": "salchipulpos", "qty": 1 } ]
+    }
+  ]
+}

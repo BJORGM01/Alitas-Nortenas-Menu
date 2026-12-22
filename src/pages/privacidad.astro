@@ -1,0 +1,73 @@
+---
+import { business } from "../config/business";
+import { appMode } from "../config/mode";
+import Base from "../layouts/Base.astro";
+
+const h2 = "mt-10 font-display text-[28px] leading-none font-extrabold text-ribbon";
+const contact = business.privacyContact?.trim();
+---
+
+<Base
+  title="Aviso de privacidad | Alitas Norteñas"
+  description="Qué datos usa el menú digital de Alitas Norteñas y para qué."
+>
+  <main class="mx-auto max-w-2xl px-4 py-8">
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center font-medium underline decoration-control underline-offset-4 hover:decoration-salsa"
+    >
+      Volver al menú
+    </a>
+    <h1 class="mt-4 font-display text-[40px] leading-none font-extrabold text-ribbon">
+      Aviso de privacidad
+    </h1>
+    {
+      appMode === "demo" && (
+        <p class="mt-5 rounded-md border border-ribbon p-4">
+          Esta es una demostración. Los pedidos de prueba le llegan a quien presenta la propuesta, no
+          a {business.name}. Usa datos ficticios.
+        </p>
+      )
+    }
+
+    <h2 class={h2}>Quién es responsable</h2>
+    <p class="mt-3">
+      {business.name}, con domicilio en {business.address}.
+      {!contact && " Los datos completos del responsable están pendientes de confirmar con el negocio."}
+    </p>
+
+    <h2 class={h2}>Qué datos usamos y para qué</h2>
+    <p class="mt-3">
+      Si pides a domicilio, te pedimos tu nombre, tu dirección y, si quieres, una referencia. Solo
+      sirven para escribir el mensaje de tu pedido y poder llevártelo. No los usamos para publicidad.
+    </p>
+
+    <h2 class={h2}>Qué se guarda</h2>
+    <p class="mt-3">
+      Tu nombre y tu dirección no se guardan en esta página. En tu teléfono se queda solo lo que
+      elegiste del menú y las notas que escribiste, para que no pierdas el pedido si recargas. Se
+      borran cuando los quitas de tu pedido. No usamos cookies ni herramientas
+      para medir visitas. El servicio que aloja la página puede registrar datos técnicos, como tu
+      dirección IP.
+    </p>
+
+    <h2 class={h2}>Con quién se comparten</h2>
+    <p class="mt-3">
+      Cuando envías el mensaje, viaja por WhatsApp y lo recibe quien atiende el pedido. WhatsApp
+      trata esos datos según su propia política de privacidad.
+    </p>
+
+    <h2 class={h2}>Tus derechos</h2>
+    <p class="mt-3">
+      Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso.
+      {
+        contact
+          ? ` Escribe a: ${contact}.`
+          : " El contacto para hacerlo está pendiente de confirmar con el negocio."
+      }
+    </p>
+
+    <h2 class={h2}>Cambios a este aviso</h2>
+    <p class="mt-3">Si cambia, publicaremos la nueva versión en esta misma página.</p>
+  </main>
+</Base>
